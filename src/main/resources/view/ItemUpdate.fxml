@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.webpoint.controller.ItemUpdateConroller">
+   <children>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="STEELBLUE" height="58.0" stroke="TRANSPARENT" strokeType="INSIDE" width="1000.0" />
+      <Text fill="WHITE" layoutX="345.0" layoutY="38.0" strokeType="OUTSIDE" strokeWidth="0.0" text="UPDATE ITEM DETAILS" textAlignment="CENTER" wrappingWidth="323.7366943359375">
+         <font>
+            <Font size="23.0" />
+         </font>
+      </Text>
+      <Text layoutX="82.0" layoutY="155.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ITEM CODE  :" wrappingWidth="124.53668212890625">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Text>
+      <TextField fx:id="itemcodeup" layoutX="232.0" layoutY="125.0" prefHeight="44.0" prefWidth="222.0">
+         <font>
+            <Font size="14.0" />
+         </font></TextField>
+      <Button fx:id="updatebtn" layoutX="432.0" layoutY="608.0" mnemonicParsing="false" onAction="#updateaction" prefHeight="38.0" prefWidth="152.0" text="UPDATE ITEM">
+         <font>
+            <Font size="16.0" />
+         </font>
+      </Button>
+      <TextField fx:id="itemnameup" layoutX="233.0" layoutY="195.0" prefHeight="44.0" prefWidth="222.0">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </TextField>
+      <TextField fx:id="barcodeup" layoutX="233.0" layoutY="413.0" prefHeight="44.0" prefWidth="222.0">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </TextField>
+      <Text layoutX="82.0" layoutY="231.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ITEM NAME :" wrappingWidth="124.53668212890625">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Text>
+      <Text layoutX="82.0" layoutY="298.0" strokeType="OUTSIDE" strokeWidth="0.0" text="CATEGORY    :" wrappingWidth="124.53668212890625">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Text>
+      <Text layoutX="81.0" layoutY="373.0" strokeType="OUTSIDE" strokeWidth="0.0" text="UNIT             :" wrappingWidth="134.13668823242188">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Text>
+      <Text layoutX="82.0" layoutY="448.0" strokeType="OUTSIDE" strokeWidth="0.0" text="BARCODE    :" wrappingWidth="124.53668212890625">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Text>
+      <Text layoutX="570.0" layoutY="206.0" strokeType="OUTSIDE" strokeWidth="0.0" text="CUSTOMER DISCOUNT   :" wrappingWidth="152.27000427246094">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Text>
+      <TextField fx:id="labelpriceup" layoutX="725.0" layoutY="122.0" prefHeight="44.0" prefWidth="222.0">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </TextField>
+      <TextField fx:id="customerdiscountup" layoutX="725.0" layoutY="195.0" prefHeight="44.0" prefWidth="222.0">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </TextField>
+      <TextField fx:id="wholediscountup" layoutX="725.0" layoutY="264.0" prefHeight="44.0" prefWidth="222.0">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </TextField>
+      <TextField fx:id="wholepriceup" layoutX="725.0" layoutY="338.0" prefHeight="44.0" prefWidth="222.0">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </TextField>
+      <TextField fx:id="netpriceup" layoutX="725.0" layoutY="413.0" prefHeight="44.0" prefWidth="222.0">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </TextField>
+      <Text layoutX="570.0" layoutY="284.0" strokeType="OUTSIDE" strokeWidth="0.0" text="WHOLE DISCOUNT    :" wrappingWidth="124.53668212890625">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Text>
+      <Text layoutX="573.0" layoutY="448.0" strokeType="OUTSIDE" strokeWidth="0.0" text="NET_PRICE    :" wrappingWidth="134.13668823242188">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Text>
+      <Text layoutX="568.0" layoutY="373.0" strokeType="OUTSIDE" strokeWidth="0.0" text="WHOLE_PRICE :" wrappingWidth="139.46990966796875">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Text>
+      <Text layoutX="570.0" layoutY="152.0" strokeType="OUTSIDE" strokeWidth="0.0" text="LABEL_PRICE :" wrappingWidth="124.53668212890625">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Text>
+      <ComboBox fx:id="categoryup" layoutX="233.0" layoutY="268.0" prefHeight="38.0" prefWidth="222.0" />
+      <ComboBox fx:id="unitup" layoutX="233.0" layoutY="351.0" prefHeight="38.0" prefWidth="222.0" />
+      <Text layoutX="397.0" layoutY="532.0" strokeType="OUTSIDE" strokeWidth="0.0" text="BATCH NO :" wrappingWidth="124.53668212890625">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Text>
+      <ComboBox fx:id="batchnoup" layoutX="529.0" layoutY="505.0" prefHeight="38.0" prefWidth="222.0" />
+   </children>
+</AnchorPane>

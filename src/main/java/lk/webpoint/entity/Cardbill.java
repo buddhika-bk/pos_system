@@ -1,0 +1,39 @@
+package lk.webpoint.entity;
+
+import java.time.LocalDate;
+
+public class Cardbill {
+    private int billId;
+    private LocalDate billDate;
+    private int itemQuantity;
+    private double totalPrice;
+    private double netPrice;
+    private String paymentMethod;
+
+    // Constructors
+    public Cardbill() {}
+
+    public Cardbill(LocalDate billDate, int itemQuantity,
+                    double totalPrice, double netPrice,
+                    String paymentMethod) {
+        this.billDate = billDate;
+        this.itemQuantity = itemQuantity;
+        this.totalPrice = totalPrice;
+        this.netPrice = netPrice;
+        this.paymentMethod = paymentMethod;
+    }
+
+    // Getters and setters
+    public int getBillId() { return billId; }
+    public void setBillId(int billId) { this.billId = billId; }
+    public LocalDate getBillDate() { return billDate; }
+    public void setBillDate(LocalDate billDate) { this.billDate = billDate; }
+    public int getItemQuantity() { return itemQuantity; }
+    public void setItemQuantity(int itemQuantity) { this.itemQuantity = itemQuantity; }
+    public double getTotalPrice() { return totalPrice; }
+    public void setTotalPrice(double totalPrice) { this.totalPrice = totalPrice; }
+    public double getNetPrice() { return netPrice; }
+    public void setNetPrice(double netPrice) { this.netPrice = netPrice; }
+    public String getPaymentMethod() { return paymentMethod; }
+    public void setPaymentMethod(String paymentMethod) { this.paymentMethod = paymentMethod; }
+}

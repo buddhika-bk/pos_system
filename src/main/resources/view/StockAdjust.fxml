@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.webpoint.controller.StockAdjustController">
+   <children>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="STEELBLUE" height="61.0" stroke="TRANSPARENT" strokeType="INSIDE" width="600.0" />
+      <Text fill="WHITE" layoutX="209.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="STOCK ADJUSTMENT">
+         <font>
+            <Font name="System Bold" size="20.0" />
+         </font>
+      </Text>
+      <Text layoutX="177.0" layoutY="132.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ITEM CODE  : " wrappingWidth="109.83709716796875">
+         <font>
+            <Font size="15.0" />
+         </font>
+      </Text>
+      <TextField fx:id="itemcodeup" layoutX="294.0" layoutY="113.0" />
+      <Text layoutX="177.0" layoutY="178.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ITEM NAME  : " wrappingWidth="109.83709716796875">
+         <font>
+            <Font size="15.0" />
+         </font>
+      </Text>
+      <TextField fx:id="itemnameup" layoutX="294.0" layoutY="159.0" />
+      <Text layoutX="177.0" layoutY="223.0" strokeType="OUTSIDE" strokeWidth="0.0" text="LABEL PRICE  : " wrappingWidth="109.83709716796875">
+         <font>
+            <Font size="15.0" />
+         </font>
+      </Text>
+      <TextField fx:id="labelpriceup" layoutX="294.0" layoutY="204.0" />
+      <Text layoutX="146.0" layoutY="270.0" strokeType="OUTSIDE" strokeWidth="0.0" text="STOCK AMOUNT  : " wrappingWidth="132.23712158203125">
+         <font>
+            <Font size="15.0" />
+         </font>
+      </Text>
+      <TextField fx:id="stockamountup" layoutX="294.0" layoutY="254.0" />
+      <Button fx:id="updatestockbtn" layoutX="244.0" layoutY="352.0" mnemonicParsing="false" onAction="#updatestockaction" style="-fx-background-color: GREEN;" text="UPDATE STOCK" textFill="WHITE">
+         <font>
+            <Font size="15.0" />
+         </font>
+      </Button>
+      <Button fx:id="checkbtn" layoutX="457.0" layoutY="113.0" mnemonicParsing="false" onAction="#checkaction" prefHeight="26.0" prefWidth="54.0" style="-fx-background-color: Red;" text="CHECK" textFill="WHITE" />
+      <RadioButton fx:id="addstockbtn" layoutX="455.0" layoutY="248.0" mnemonicParsing="false" text="Add Stock ">
+         <toggleGroup>
+            <ToggleGroup fx:id="stock" />
+         </toggleGroup>
+      </RadioButton>
+      <RadioButton fx:id="outstockbtn" layoutX="455.0" layoutY="269.0" mnemonicParsing="false" text="Out Stock" toggleGroup="$stock" />
+      <Text layoutX="177.0" layoutY="93.0" strokeType="OUTSIDE" strokeWidth="0.0" text="DATE              :" wrappingWidth="109.83709716796875">
+         <font>
+            <Font size="15.0" />
+         </font>
+      </Text>
+      <DatePicker fx:id="stockdate" layoutX="295.0" layoutY="75.0" prefHeight="26.0" prefWidth="150.0" />
+      <Text layoutX="149.0" layoutY="312.0" strokeType="OUTSIDE" strokeWidth="0.0" text=" PURPOSE            : " wrappingWidth="132.23712158203125">
+         <font>
+            <Font size="15.0" />
+         </font>
+      </Text>
+      <TextArea fx:id="stockpurpose" layoutX="294.0" layoutY="291.0" prefHeight="50.0" prefWidth="200.0" />
+      <Button fx:id="viewbtn" layoutX="502.0" layoutY="17.0" mnemonicParsing="false" onAction="#viewlistaction" style="-fx-background-color: orange;" text="VIEW LIST" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Button>
+   </children>
+</AnchorPane>

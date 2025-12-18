@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.webpoint.controller.CustomerListController">
+    <children>
+        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="STEELBLUE" height="113.0" layoutX="-1.0" stroke="TRANSPARENT" strokeType="INSIDE" width="1011.0" />
+        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#4682b25c" height="504.0" layoutX="41.0" layoutY="158.0" stroke="TRANSPARENT" strokeType="INSIDE" width="929.0" />
+
+        <Button fx:id="addcustomerbtn" layoutX="817.0" layoutY="35.0" mnemonicParsing="false" onAction="#addcustomer" prefHeight="42.0" prefWidth="146.0" style="-fx-background-color: Green;" text="ADD CUSTOMER" textFill="WHITE">
+            <font>
+                <Font name="System Bold" size="14.0" />
+            </font>
+        </Button>
+
+        <Text fill="WHITE" layoutX="384.0" layoutY="70.0" strokeType="OUTSIDE" strokeWidth="0.0" text="CUSTOMER LIST" textAlignment="CENTER" wrappingWidth="251.53054809570312">
+            <font>
+                <Font name="System Bold" size="31.0" />
+            </font>
+        </Text>
+
+        <TableView fx:id="customerTable" layoutX="69.0" layoutY="225.0" prefHeight="414.0" prefWidth="874.0">
+            <columns>
+                <TableColumn fx:id="cusid" prefWidth="98.66667175292969" text="Customer ID" />
+                <TableColumn fx:id="cusname" prefWidth="142.93333435058594" text="Name" />
+                <TableColumn fx:id="cusnic" prefWidth="94.13331604003906" text="NIC" />
+                <TableColumn fx:id="cuscontact" prefWidth="109.5999755859375" text="Contact Number" />
+                <TableColumn fx:id="cusaddress" prefWidth="178.40005493164062" text="Address" />
+                <TableColumn fx:id="cusupdate" prefWidth="123.7333984375" text="UPDATE" />
+                <TableColumn fx:id="cusdelete" prefWidth="127.4666748046875" text="DELETE" />
+            </columns>
+        </TableView>
+      <TextField fx:id="searchtext" layoutX="369.0" layoutY="177.0" prefHeight="31.0" prefWidth="174.0" />
+      <Button fx:id="searchbtn" layoutX="553.0" layoutY="179.0" mnemonicParsing="false" onAction="#searchaction" prefHeight="26.0" prefWidth="66.0" style="-fx-background-color: red;" text="SEARCH" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="11.0" />
+         </font></Button>
+    </children>
+</AnchorPane>
