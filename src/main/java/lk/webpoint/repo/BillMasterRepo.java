@@ -71,6 +71,72 @@ public class BillMasterRepo {
         return billMasterList;
     }
 
+    // Add these methods to BillMasterRepo.java
+
+    // Get total income by date range
+    public double getTotalIncomeByDateRange(LocalDate fromDate, LocalDate toDate)
+            throws SQLException, ClassNotFoundException {
+        String sql = "SELECT SUM(net_price) as total_income FROM bill_master WHERE bill_date BETWEEN ? AND ?";
+
+        try (Connection connection = DBConnection.getInstance().getConnection();
+             PreparedStatement pstm = connection.prepareStatement(sql)) {
+
+            pstm.setDate(1, java.sql.Date.valueOf(fromDate));
+            pstm.setDate(2, java.sql.Date.valueOf(toDate));
+            ResultSet resultSet = pstm.executeQuery();
+
+            if (resultSet.next()) {
+                return resultSet.getDouble("total_income");
+            }
+            return 0.0;
+        }
+    }
+
+    // Get income by payment method
+    public double getIncomeByPaymentMethod(String paymentMethod, LocalDate fromDate, LocalDate toDate)
+            throws SQLException, ClassNotFoundException {
+        String sql = "SELECT SUM(net_price) as total_income FROM bill_master WHERE payment_method = ? AND bill_date BETWEEN ? AND ?";
+
+        try (Connection connection = DBConnection.getInstance().getConnection();
+             PreparedStatement pstm = connection.prepareStatement(sql)) {
+
+            pstm.setString(1, paymentMethod);
+            pstm.setDate(2, java.sql.Date.valueOf(fromDate));
+            pstm.setDate(3, java.sql.Date.valueOf(toDate));
+            ResultSet resultSet = pstm.executeQuery();
+
+            if (resultSet.next()) {
+                return resultSet.getDouble("total_income");
+            }
+            return 0.0;
+        }
+    }
+
+    // Get all payment methods with amounts
+    public java.util.Map<String, Double> getPaymentMethodBreakdown(LocalDate fromDate, LocalDate toDate)
+            throws SQLException, ClassNotFoundException {
+        String sql = "SELECT payment_method, SUM(net_price) as total_amount FROM bill_master " +
+                "WHERE bill_date BETWEEN ? AND ? GROUP BY payment_method ORDER BY total_amount DESC";
+
+        java.util.Map<String, Double> breakdown = new java.util.HashMap<>();
+
+        try (Connection connection = DBConnection.getInstance().getConnection();
+             PreparedStatement pstm = connection.prepareStatement(sql)) {
+
+            pstm.setDate(1, java.sql.Date.valueOf(fromDate));
+            pstm.setDate(2, java.sql.Date.valueOf(toDate));
+            ResultSet resultSet = pstm.executeQuery();
+
+            while (resultSet.next()) {
+                breakdown.put(
+                        resultSet.getString("payment_method"),
+                        resultSet.getDouble("total_amount")
+                );
+            }
+        }
+        return breakdown;
+    }
+
     public BillMaster getBillMasterById(String billId) throws SQLException, ClassNotFoundException {
         String sql = "SELECT * FROM bill_master WHERE bill_id = ?";
 

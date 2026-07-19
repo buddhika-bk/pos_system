@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.webpoint.controller.SupplierCreditListController">
+
+    <!-- Header Background -->
+    <Rectangle arcHeight="5.0" arcWidth="5.0" fill="linear-gradient(to right, #2c3e50, #3498db)" height="113.0" layoutX="-1.0" stroke="TRANSPARENT" strokeType="INSIDE" width="1011.0" />
+
+    <!-- Main Content Background -->
+    <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#f8f9fa" height="594.0" layoutX="17.0" layoutY="127.0" stroke="#dee2e6" strokeType="INSIDE" strokeWidth="1" width="971.0" />
+
+    <!-- Title -->
+    <Text fill="WHITE" layoutX="201.0" layoutY="66.0" strokeType="OUTSIDE" strokeWidth="0.0" text="SUPPLIER CREDIT MANAGEMENT" textAlignment="CENTER" wrappingWidth="417.1305847167969">
+        <font>
+            <Font name="Arial Bold" size="31.0" />
+        </font>
+    </Text>
+
+    <!-- Search Section -->
+    <HBox layoutX="600.0" layoutY="35.0" spacing="10">
+        <TextField fx:id="searchtext" prefHeight="35.0" prefWidth="200.0" promptText="Search by company name..." style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #ccc; -fx-padding: 5;">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </TextField>
+        <Button fx:id="searchbtn" mnemonicParsing="false" onAction="#searchaction" prefHeight="35.0" prefWidth="80.0" style="-fx-background-color: #3498db; -fx-background-radius: 5; -fx-font-weight: bold;" text="SEARCH" textFill="WHITE">
+            <font>
+                <Font name="Arial Bold" size="12.0" />
+            </font>
+        </Button>
+        <Button mnemonicParsing="false" onAction="#searchaction" prefHeight="35.0" prefWidth="80.0" style="-fx-background-color: #95a5a6; -fx-background-radius: 5; -fx-font-weight: bold;" text="RESET" textFill="WHITE">
+            <font>
+                <Font name="Arial Bold" size="12.0" />
+            </font>
+        </Button>
+    </HBox>
+
+    <!-- Main Table -->
+    <VBox layoutX="42.0" layoutY="140.0" spacing="10">
+        <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="Supplier Credit Details">
+            <font>
+                <Font name="Arial Bold" size="16.0" />
+            </font>
+        </Label>
+
+        <TableView fx:id="suppliertable" prefHeight="346.0" prefWidth="919.0" style="-fx-background-color: white; -fx-border-color: #dee2e6; -fx-border-radius: 5;">
+            <columns>
+                <TableColumn fx:id="supid" prefWidth="80" style="-fx-alignment: CENTER;" text="Supplier ID">
+                    <style>
+                        -fx-font-weight: bold;
+                        -fx-text-fill: #2c3e50;
+                    </style>
+                </TableColumn>
+                <TableColumn fx:id="comname" prefWidth="150" style="-fx-alignment: CENTER_LEFT;" text="Company Name" />
+                <TableColumn fx:id="contact" prefWidth="120" style="-fx-alignment: CENTER;" text="Contact Number" />
+                <TableColumn fx:id="billdate" prefWidth="110" style="-fx-alignment: CENTER;" text="Last Bill Date" />
+                <TableColumn fx:id="amount" prefWidth="110" style="-fx-alignment: CENTER_RIGHT;" text="Total Amount" />
+                <TableColumn fx:id="payamountv" prefWidth="110" style="-fx-alignment: CENTER_RIGHT;" text="Paid Amount" />
+                <TableColumn fx:id="credit" prefWidth="110" style="-fx-alignment: CENTER_RIGHT;" text="Credit Balance" />
+                <TableColumn fx:id="status" prefWidth="90" style="-fx-alignment: CENTER;" text="Status" />
+                <TableColumn fx:id="paymethod" prefWidth="120" style="-fx-alignment: CENTER;" text="Payment Method" />
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+        </TableView>
+    </VBox>
+
+    <!-- Payment Section -->
+    <VBox layoutX="42.0" layoutY="521.0" prefHeight="190.0" prefWidth="670.0" spacing="5.0" style="-fx-background-color: #e9ecef; -fx-padding: 15; -fx-background-radius: 5;">
+        <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="Payment Processing">
+            <font>
+                <Font name="Arial Bold" size="18.0" />
+            </font>
+        </Label>
+
+        <!-- Company Search Row -->
+        <HBox alignment="CENTER_LEFT" spacing="15.0">
+            <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #495057;" text="Company Name:">
+                <font>
+                    <Font size="14.0" />
+                </font>
+            </Label>
+            <TextField fx:id="comnameser" prefHeight="35" prefWidth="250" promptText="Enter company name" style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #ccc; -fx-padding: 5;">
+                <font>
+                    <Font size="14.0" />
+                </font>
+            </TextField>
+            <Button fx:id="checknicbutton" mnemonicParsing="false" onAction="#checkaction" prefHeight="35" prefWidth="100" style="-fx-background-color: #17a2b8; -fx-background-radius: 5; -fx-font-weight: bold;" text="CHECK" textFill="WHITE">
+                <font>
+                    <Font name="Arial Bold" size="12.0" />
+                </font>
+            </Button>
+         <padding>
+            <Insets bottom="10.0" />
+         </padding>
+        </HBox>
+
+        <!-- Balance Information Row -->
+        <HBox alignment="CENTER_LEFT" spacing="30">
+            <Label fx:id="totalbalance" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #dc3545;" text="Total Balance: Rs. 0.00">
+                <font>
+                    <Font name="Arial Bold" size="14.0" />
+                </font>
+            </Label>
+            <Label fx:id="balanceamount" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #28a745;" text="Credit Balance: Rs. 0.00">
+                <font>
+                    <Font name="Arial Bold" size="14.0" />
+                </font>
+            </Label>
+        </HBox>
+
+        <!-- Payment Row -->
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #495057;" text="Payment Amount:">
+                <font>
+                    <Font size="14.0" />
+                </font>
+            </Label>
+            <TextField fx:id="payamount" disable="true" prefHeight="35" prefWidth="150" promptText="Enter amount" style="-fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #ccc; -fx-padding: 5;">
+                <font>
+                    <Font size="14.0" />
+                </font>
+            </TextField>
+            <Button fx:id="paybtn" disable="true" mnemonicParsing="false" onAction="#payaction" prefHeight="35" prefWidth="120" style="-fx-background-color: #28a745; -fx-background-radius: 5; -fx-font-weight: bold;" text="MAKE PAYMENT" textFill="WHITE">
+                <font>
+                    <Font name="Arial Bold" size="12.0" />
+                </font>
+            </Button>
+        </HBox>
+    </VBox>
+
+    <!-- Footer Information -->
+    <HBox layoutX="42.0" layoutY="680.0" spacing="20">
+        <Label style="-fx-font-size: 12px; -fx-text-fill: #6c757d;" text="Total Suppliers: 0">
+            <font>
+                <Font size="12.0" />
+            </font>
+        </Label>
+        <Label style="-fx-font-size: 12px; -fx-text-fill: #6c757d;" text="Total Credit: Rs. 0.00">
+            <font>
+                <Font size="12.0" />
+            </font>
+        </Label>
+        <Label style="-fx-font-size: 12px; -fx-text-fill: #6c757d;" text="Pending Payments: 0">
+            <font>
+                <Font size="12.0" />
+            </font>
+        </Label>
+      <padding>
+         <Insets bottom="20.0" left="20.0" top="10.0" />
+      </padding>
+    </HBox>
+
+       <!-- Status Legend -->
+    <VBox layoutX="744.0" layoutY="560.0" spacing="5" style="-fx-background-color: #f8f9fa; -fx-padding: 10; -fx-border-color: #dee2e6; -fx-border-radius: 5;">
+        <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="Status Legend">
+            <font>
+                <Font name="Arial Bold" size="14.0" />
+            </font>
+        </Label>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Rectangle arcHeight="5" arcWidth="5" fill="#28a745" height="15" width="15" />
+            <Label style="-fx-text-fill: #28a745;" text="Complete (No Credit)" />
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Rectangle arcHeight="5" arcWidth="5" fill="#dc3545" height="15" width="15" />
+            <Label style="-fx-text-fill: #dc3545;" text="Pending (Has Credit)" />
+        </HBox>
+    </VBox>
+
+</AnchorPane>

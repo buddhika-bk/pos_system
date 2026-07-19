@@ -57,7 +57,7 @@ public class CreditbillService {
         return true;
     }
 
-    // Add this new method to get all credit bills
+    // Method to get all credit bills
     public List<CreditbillDTO> getAllCreditBills() {
         List<Creditbill> creditbills = creditbillRepo.findAll();
         return creditbills.stream()
@@ -65,7 +65,7 @@ public class CreditbillService {
                 .collect(Collectors.toList());
     }
 
-    // In CreditbillService.java
+    // Method to get total net price by date
     public double getTotalNetPriceByDate(LocalDate date) {
         List<Creditbill> creditbills = creditbillRepo.findByDate(date);
         return creditbills.stream()
@@ -73,6 +73,7 @@ public class CreditbillService {
                 .sum();
     }
 
+    // Method to get total net price by date range
     public double getTotalNetPriceByDateRange(LocalDate fromDate, LocalDate toDate) {
         List<Creditbill> creditbills = creditbillRepo.findByDateRange(fromDate, toDate);
         return creditbills.stream()
@@ -80,10 +81,51 @@ public class CreditbillService {
                 .sum();
     }
 
+    // Method to get credit bills by date range
     public List<CreditbillDTO> getCreditBillsByDateRange(LocalDate fromDate, LocalDate toDate) {
         List<Creditbill> creditbills = creditbillRepo.findByDateRange(fromDate, toDate);
         return creditbills.stream()
                 .map(CreditbillDTO::new)
                 .collect(Collectors.toList());
+    }
+
+    // Method to update credit balance for a customer
+    public boolean updateCreditBalance(int customerId, double paymentAmount) {
+        return creditbillRepo.updateCreditBalanceForCustomer(customerId, paymentAmount);
+    }
+
+    // Method to get credit bills by customer name
+    public List<CreditbillDTO> getCreditBillsByCustomerName(String customerName) {
+        List<Creditbill> creditbills = creditbillRepo.findByCustomerName(customerName);
+        return creditbills.stream()
+                .map(CreditbillDTO::new)
+                .collect(Collectors.toList());
+    }
+
+    // Method to get total credit balance by customer
+    public double getTotalCreditBalanceByCustomer(String customerName) {
+        return creditbillRepo.getTotalCreditBalanceByCustomer(customerName);
+    }
+
+    // Method to get pending bills by customer
+    public List<CreditbillDTO> getPendingBillsByCustomer(String customerName) {
+        List<Creditbill> creditbills = creditbillRepo.findPendingBillsByCustomer(customerName);
+        return creditbills.stream()
+                .map(CreditbillDTO::new)
+                .collect(Collectors.toList());
+    }
+
+    // Method to mark bill as paid
+    public boolean markBillAsPaid(int billId) {
+        return creditbillRepo.markBillAsPaid(billId);
+    }
+
+    // Method to get credit bill by ID
+    public CreditbillDTO getCreditBillById(int billId) {
+        Creditbill creditbill = creditbillRepo.findByIdWithBalance(billId);
+        if (creditbill != null) {
+            return new CreditbillDTO(creditbill);
+        }
+        return null;
     }
 }

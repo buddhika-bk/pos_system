@@ -11,7 +11,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-
 public class CustomerService {
 
     private final CustomerRepo customerRepo = new CustomerRepo();
@@ -44,7 +43,6 @@ public class CustomerService {
         }
     }
 
-
     public Customer convertCustomerDTOtoCustomer(CustomerDTO customerDTO) {
         Customer customer = new Customer();
         customer.setId(customerDTO.getId()); // Add this if ID is needed
@@ -76,13 +74,22 @@ public class CustomerService {
         return filteredList;
     }
 
+    // NEW METHOD: Get customer by name
+    @SneakyThrows
+    public CustomerDTO getCustomerByName(String name) {
+        List<CustomerDTO> allCustomers = getAllCustomers();
+        for (CustomerDTO customer : allCustomers) {
+            if (customer.getName().equalsIgnoreCase(name)) {
+                return customer;
+            }
+        }
+        return null;
+    }
 
-
-
-
-
-
-
-
-
+    // NEW METHOD: Get customer ID by name
+    @SneakyThrows
+    public int getCustomerIdByName(String name) {
+        CustomerDTO customer = getCustomerByName(name);
+        return customer != null ? customer.getId() : -1;
+    }
 }

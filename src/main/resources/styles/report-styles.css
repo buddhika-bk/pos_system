@@ -1,0 +1,226 @@
+/* report-styles.css - Modern Compact Design */
+
+.root {
+    -fx-background-color: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+    -fx-font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Header */
+.header-pane {
+    -fx-background-color: linear-gradient(to right, #2c3e50, #34495e);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 5, 0, 0, 2);
+}
+
+.header-title {
+    -fx-text-fill: white;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+/* Card Style */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #dee2e6;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 5, 0, 0, 2);
+}
+
+/* Section Titles */
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+    -fx-padding: 5 0 5 0;
+}
+
+/* Time Filter Buttons */
+.time-filter-btn {
+    -fx-background-color: #f8f9fa;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: #ced4da;
+    -fx-border-width: 1;
+    -fx-text-fill: #495057;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-padding: 5 15;
+    -fx-cursor: hand;
+}
+
+.time-filter-btn:hover {
+    -fx-background-color: #e9ecef;
+}
+
+.time-filter-btn:selected {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-border-color: #2980b9;
+}
+
+/* DatePicker Styling */
+.date-picker {
+    -fx-background-color: white;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: #ced4da;
+    -fx-border-width: 1;
+    -fx-font-size: 12px;
+    -fx-pref-width: 120;
+}
+
+.date-picker:hover {
+    -fx-border-color: #adb5bd;
+}
+
+.date-picker:focused {
+    -fx-border-color: #3498db;
+}
+
+/* Buttons */
+.check-btn {
+    -fx-background-color: #3498db;
+    -fx-background-radius: 5;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 15;
+    -fx-cursor: hand;
+}
+
+.check-btn:hover {
+    -fx-background-color: #2980b9;
+}
+
+.view-btn {
+    -fx-background-color: #2ecc71;
+    -fx-background-radius: 5;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 15;
+    -fx-cursor: hand;
+}
+
+.view-btn:hover {
+    -fx-background-color: #27ae60;
+}
+
+.refresh-btn {
+    -fx-background-color: #9b59b6;
+    -fx-background-radius: 5;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 15;
+    -fx-cursor: hand;
+}
+
+.refresh-btn:hover {
+    -fx-background-color: #8e44ad;
+}
+
+/* Amount Labels */
+.amount-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 10;
+    -fx-min-width: 120;
+}
+
+.credit-amount {
+    -fx-text-fill: #e74c3c;
+    -fx-background-color: #fdf2f2;
+    -fx-background-radius: 5;
+}
+
+.cash-amount {
+    -fx-text-fill: #3498db;
+    -fx-background-color: #f0f8ff;
+    -fx-background-radius: 5;
+}
+
+.card-amount {
+    -fx-text-fill: #9b59b6;
+    -fx-background-color: #f9f0ff;
+    -fx-background-radius: 5;
+}
+
+.grn-amount {
+    -fx-text-fill: #2ecc71;
+    -fx-background-color: #f0fff4;
+    -fx-background-radius: 5;
+}
+
+/* Pie Chart Styling */
+.chart-pie-label {
+    -fx-fill: #2c3e50;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.chart-legend {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.chart-legend-item {
+    -fx-text-fill: #2c3e50;
+    -fx-font-size: 10px;
+}
+
+/* Report Section */
+.report-section {
+    -fx-background-color: #f8f9fa;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #dee2e6;
+    -fx-border-width: 1;
+    -fx-padding: 10;
+}
+
+/* Text Labels */
+.date-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #495057;
+    -fx-min-width: 120;
+}
+
+.to-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6c757d;
+    -fx-padding: 0 5;
+}
+
+/* Separator */
+.separator-line {
+    -fx-background-color: linear-gradient(to right, transparent, #dee2e6, transparent);
+    -fx-background-radius: 1;
+    -fx-pref-height: 1;
+}
+
+/* Summary Labels */
+.summary-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #6c757d;
+    -fx-padding: 2 0;
+}
+
+/* Status Bar */
+.status-bar {
+    -fx-background-color: #2c3e50;
+    -fx-padding: 5;
+}
+
+.status-text {
+    -fx-text-fill: #ecf0f1;
+    -fx-font-size: 11px;
+}
+
+/* Grid Lines */
+.grid-line {
+    -fx-stroke: #e9ecef;
+    -fx-stroke-width: 1;
+}

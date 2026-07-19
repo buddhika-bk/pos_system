@@ -1,65 +1,165 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.shape.Rectangle?>
-<?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
 
+<AnchorPane prefHeight="700.0" prefWidth="1000.0" stylesheets="@../styles/report-styles.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.webpoint.controller.AllReportController">
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.webpoint.controller.AllReportController">
-   <children>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="STEELBLUE" height="61.0" layoutY="-1.0" stroke="TRANSPARENT" strokeType="INSIDE" width="600.0" />
-      <Text fill="WHITE" layoutX="236.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="ALL REPORTS">
-         <font>
-            <Font name="System Bold" size="20.0" />
-         </font>
-      </Text>
-      <Text layoutX="23.0" layoutY="143.0" strokeType="OUTSIDE" strokeWidth="0.0" text="CREDIT BALANCE  :" />
-      <DatePicker fx:id="creditfdate" layoutX="130.0" layoutY="126.0" prefHeight="26.0" prefWidth="110.0" />
-      <DatePicker fx:id="creditsdate" layoutX="274.0" layoutY="126.0" prefHeight="26.0" prefWidth="110.0" />
-      <Text layoutX="250.0" layoutY="143.0" strokeType="OUTSIDE" strokeWidth="0.0" text="TO" />
-      <Label fx:id="creditamount" layoutX="460.0" layoutY="131.0" text="AMOUNT" textFill="RED">
-         <font>
-            <Font name="System Bold" size="14.0" />
-         </font>
-      </Label>
-      <Button fx:id="creditviewbtn" layoutX="533.0" layoutY="126.0" mnemonicParsing="false" onAction="#creditviewaction" style="-fx-background-color: green;" text="VIEW" textFill="WHITE" />
-      <Button fx:id="creditcheckbtn" layoutX="393.0" layoutY="127.0" mnemonicParsing="false" onAction="#creditcheckaction" style="-fx-background-color: blue;" text="CHECK" textFill="WHITE" />
-      <Text layoutX="23.0" layoutY="198.0" strokeType="OUTSIDE" strokeWidth="0.0" text="CASH  BALANCE  :" />
-      <DatePicker fx:id="cashfdate" layoutX="130.0" layoutY="181.0" prefHeight="26.0" prefWidth="110.0" />
-      <DatePicker fx:id="cashsdate" layoutX="274.0" layoutY="181.0" prefHeight="26.0" prefWidth="110.0" />
-      <Text layoutX="250.0" layoutY="198.0" strokeType="OUTSIDE" strokeWidth="0.0" text="TO" />
-      <Label fx:id="cashamount" layoutX="460.0" layoutY="186.0" text="AMOUNT" textFill="RED">
-         <font>
-            <Font name="System Bold" size="14.0" />
-         </font>
-      </Label>
-      <Button fx:id="cashviewbtn" layoutX="533.0" layoutY="181.0" mnemonicParsing="false" onAction="#cashviewaction" style="-fx-background-color: green;" text="VIEW" textFill="WHITE" />
-      <Button fx:id="cashcheckbtn" layoutX="393.0" layoutY="182.0" mnemonicParsing="false" onAction="#cashceckaction" style="-fx-background-color: blue;" text="CHECK" textFill="WHITE" />
-      <Text layoutX="23.0" layoutY="259.0" strokeType="OUTSIDE" strokeWidth="0.0" text="CARD  BALANCE  :" />
-      <DatePicker fx:id="cardfdate" layoutX="130.0" layoutY="242.0" prefHeight="26.0" prefWidth="110.0" />
-      <DatePicker fx:id="cardsdate" layoutX="274.0" layoutY="242.0" prefHeight="26.0" prefWidth="110.0" />
-      <Text layoutX="250.0" layoutY="259.0" strokeType="OUTSIDE" strokeWidth="0.0" text="TO" />
-      <Label fx:id="cardamount" layoutX="460.0" layoutY="247.0" text="AMOUNT" textFill="RED">
-         <font>
-            <Font name="System Bold" size="14.0" />
-         </font>
-      </Label>
-      <Button fx:id="cardviewbtn" layoutX="533.0" layoutY="242.0" mnemonicParsing="false" onAction="#cardviewaction" style="-fx-background-color: green;" text="VIEW" textFill="WHITE" />
-      <Button fx:id="cardcheckbtn" layoutX="393.0" layoutY="243.0" mnemonicParsing="false" onAction="#cardcheckaction" style="-fx-background-color: blue;" text="CHECK" textFill="WHITE" />
-      <Text layoutX="23.0" layoutY="321.0" strokeType="OUTSIDE" strokeWidth="0.0" text="GRN   BALANCE  :" />
-      <DatePicker fx:id="grnfdate" layoutX="130.0" layoutY="304.0" prefHeight="26.0" prefWidth="110.0" />
-      <DatePicker fx:id="grnsdate" layoutX="274.0" layoutY="304.0" prefHeight="26.0" prefWidth="110.0" />
-      <Text layoutX="250.0" layoutY="321.0" strokeType="OUTSIDE" strokeWidth="0.0" text="TO" />
-      <Label fx:id="grnamount" layoutX="460.0" layoutY="309.0" text="AMOUNT" textFill="RED">
-         <font>
-            <Font name="System Bold" size="14.0" />
-         </font>
-      </Label>
-      <Button fx:id="grnviewbtn" layoutX="533.0" layoutY="304.0" mnemonicParsing="false" onAction="#grnviewaction" style="-fx-background-color: green;" text="VIEW" textFill="WHITE" />
-      <Button fx:id="grncheckbtn" layoutX="393.0" layoutY="305.0" mnemonicParsing="false" onAction="#grncheckaction" style="-fx-background-color: blue;" text="CHECK" textFill="WHITE" />
-   </children>
+   <!-- Header Section -->
+   <HBox prefHeight="60.0" prefWidth="1000.0" styleClass="header-pane" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <padding>
+         <Insets left="20.0" right="20.0" />
+      </padding>
+      <children>
+         <Label styleClass="header-title" text="ALL REPORTS">
+            <padding>
+               <Insets top="15.0" />
+            </padding></Label>
+         <Region HBox.hgrow="ALWAYS" />
+         <HBox alignment="CENTER_RIGHT" prefHeight="60.0" prefWidth="314.0" spacing="10">
+            <Label fx:id="periodLabel" style="-fx-text-fill: white; -fx-font-size: 14px;" text="Monthly View" />
+            <Button fx:id="refreshBtn" onAction="#refreshAllAction" styleClass="refresh-btn" text="Refresh" />
+            <Button fx:id="cashflowbtn" onAction="#cashflow" styleClass="refresh-btn" text="Cash Flow" />
+            <padding>
+               <Insets right="20.0" />
+            </padding>
+         </HBox>
+      </children>
+   </HBox>
+
+   <!-- Time Filter Section -->
+   <HBox layoutX="20.0" layoutY="70.0" spacing="10" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0">
+      <Label styleClass="section-title" text="Time Filter:" />
+      <Region HBox.hgrow="ALWAYS" />
+      <HBox spacing="5">
+         <ToggleButton fx:id="todayToggle" styleClass="time-filter-btn" text="Today" />
+         <ToggleButton fx:id="weeklyToggle" styleClass="time-filter-btn" text="Weekly" />
+         <ToggleButton fx:id="monthlyToggle" styleClass="time-filter-btn" text="Monthly" />
+         <ToggleButton fx:id="annuallyToggle" styleClass="time-filter-btn" text="Annually" />
+      </HBox>
+   </HBox>
+
+   <!-- Charts Grid -->
+   <GridPane hgap="15" layoutX="20.0" layoutY="110.0" prefHeight="280.0" vgap="15" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0">
+      <columnConstraints>
+         <ColumnConstraints hgrow="ALWAYS" percentWidth="33" />
+         <ColumnConstraints hgrow="ALWAYS" percentWidth="33" />
+         <ColumnConstraints hgrow="ALWAYS" percentWidth="33" />
+      </columnConstraints>
+      <rowConstraints>
+         <RowConstraints vgrow="ALWAYS" />
+      </rowConstraints>
+
+      <!-- Payment Process Chart -->
+      <VBox spacing="5" styleClass="card" GridPane.columnIndex="0">
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+         <children>
+            <Label styleClass="section-title" text="Payment Process" />
+            <Label fx:id="paymentSummaryLabel" styleClass="summary-label" text="Loading..." />
+            <Separator styleClass="separator-line" />
+            <PieChart fx:id="paymentChart" labelsVisible="true" legendVisible="true" minHeight="180" prefHeight="180" />
+         </children>
+      </VBox>
+
+      <!-- Supply Management Chart -->
+      <VBox spacing="5" styleClass="card" GridPane.columnIndex="1">
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+         <children>
+            <Label styleClass="section-title" text="Supply Management" />
+            <Label fx:id="supplySummaryLabel" styleClass="summary-label" text="Loading..." />
+            <Separator styleClass="separator-line" />
+            <PieChart fx:id="supplyChart" labelsVisible="true" legendVisible="true" minHeight="180" prefHeight="180" />
+         </children>
+      </VBox>
+
+      <!-- Customer Management Chart -->
+      <VBox spacing="5" styleClass="card" GridPane.columnIndex="2">
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+         <children>
+            <Label styleClass="section-title" text="Customer Management" />
+            <Label fx:id="customerSummaryLabel" styleClass="summary-label" text="Loading..." />
+            <Separator styleClass="separator-line" />
+            <PieChart fx:id="customerChart" labelsVisible="true" legendVisible="true" minHeight="180" prefHeight="180" />
+         </children>
+      </VBox>
+   </GridPane>
+
+   <!-- Detailed Reports Section -->
+   <VBox layoutX="85.8" layoutY="429.6" prefHeight="190.0" prefWidth="663.0" spacing="15" AnchorPane.bottomAnchor="81.0" AnchorPane.leftAnchor="250.0" AnchorPane.rightAnchor="87.0">
+      <Label styleClass="section-title" text="Detailed Balance Reports" />
+
+      <!-- Credit Balance Report -->
+      <HBox alignment="CENTER_LEFT" spacing="10">
+         <Label styleClass="date-label" text="Credit Balance:" />
+         <DatePicker fx:id="creditfdate" promptText="From" />
+         <Label styleClass="to-label" text="to" />
+         <DatePicker fx:id="creditsdate" promptText="To" />
+         <Button fx:id="creditcheckbtn" onAction="#creditcheckaction" styleClass="check-btn" text="Check" />
+         <Label fx:id="creditamount" styleClass="amount-label credit-amount" text="Rs. 0.00" />
+         <Button fx:id="creditviewbtn" onAction="#creditviewaction" styleClass="view-btn" text="View" />
+      </HBox>
+
+      <!-- Cash Balance Report -->
+      <HBox alignment="CENTER_LEFT" spacing="10">
+         <Label styleClass="date-label" text="Cash Balance:" />
+         <DatePicker fx:id="cashfdate" promptText="From" />
+         <Label styleClass="to-label" text="to" />
+         <DatePicker fx:id="cashsdate" promptText="To" />
+         <Button fx:id="cashcheckbtn" onAction="#cashceckaction" styleClass="check-btn" text="Check" />
+         <Label fx:id="cashamount" styleClass="amount-label cash-amount" text="Rs. 0.00" />
+         <Button fx:id="cashviewbtn" onAction="#cashviewaction" styleClass="view-btn" text="View" />
+      </HBox>
+
+      <!-- Card Balance Report -->
+      <HBox alignment="CENTER_LEFT" spacing="10">
+         <Label styleClass="date-label" text="Card Balance:" />
+         <DatePicker fx:id="cardfdate" promptText="From" />
+         <Label styleClass="to-label" text="to" />
+         <DatePicker fx:id="cardsdate" promptText="To" />
+         <Button fx:id="cardcheckbtn" onAction="#cardcheckaction" styleClass="check-btn" text="Check" />
+         <Label fx:id="cardamount" styleClass="amount-label card-amount" text="Rs. 0.00" />
+         <Button fx:id="cardviewbtn" onAction="#cardviewaction" styleClass="view-btn" text="View" />
+      </HBox>
+
+      <!-- GRN Balance Report -->
+      <HBox alignment="CENTER_LEFT" spacing="10">
+         <Label styleClass="date-label" text="GRN Balance:" />
+         <DatePicker fx:id="grnfdate" promptText="From" />
+         <Label styleClass="to-label" text="to" />
+         <DatePicker fx:id="grnsdate" promptText="To" />
+         <Button fx:id="grncheckbtn" onAction="#grncheckaction" styleClass="check-btn" text="Check" />
+         <Label fx:id="grnamount" styleClass="amount-label grn-amount" text="Rs. 0.00" />
+         <Button fx:id="grnviewbtn" onAction="#grnviewaction" styleClass="view-btn" text="View" />
+      </HBox>
+   </VBox>
+
+   <!-- Status Bar -->
+   <HBox prefHeight="40.0" prefWidth="1000.0" styleClass="status-bar" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+      <padding>
+         <Insets left="20.0" right="20.0" />
+      </padding>
+      <children>
+         <Label styleClass="status-text" text="© 2026 WebPoint POS System | Reports Dashboard v1.0" />
+         <Region HBox.hgrow="ALWAYS" />
+         <Label fx:id="dataFreshnessLabel" styleClass="status-text" text="Data Loading..." />
+      </children>
+   </HBox>
 </AnchorPane>

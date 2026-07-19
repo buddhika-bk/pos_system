@@ -18,16 +18,16 @@ public class BillMasterService {
         try {
             BillMaster billMaster = new BillMaster(
                     billMasterDTO.getBillId(),
-                    billMasterDTO.getBillDate(),
-                    billMasterDTO.getBillTime(),
-                    billMasterDTO.getCustomerName(),
-                    billMasterDTO.getUserName(),
+                    billMasterDTO.getBillDate() != null ? billMasterDTO.getBillDate() : LocalDate.now(),
+                    billMasterDTO.getBillTime() != null ? billMasterDTO.getBillTime() : LocalTime.now(),
+                    billMasterDTO.getCustomerName() != null ? billMasterDTO.getCustomerName() : "",
+                    billMasterDTO.getUserName() != null ? billMasterDTO.getUserName() : "",
                     billMasterDTO.getItemQuantity(),
                     billMasterDTO.getTotalPrice(),
                     billMasterDTO.getDiscountPrice(),
                     billMasterDTO.getExchange(),
                     billMasterDTO.getNetPrice(),
-                    billMasterDTO.getPaymentMethod(),
+                    billMasterDTO.getPaymentMethod() != null ? billMasterDTO.getPaymentMethod() : "",
                     billMasterDTO.getCardAmount(),
                     billMasterDTO.getCashBalance()
             );
@@ -93,6 +93,36 @@ public class BillMasterService {
         } catch (SQLException | ClassNotFoundException e) {
             e.printStackTrace();
             return null;
+        }
+    }
+
+    // Get total income by date range
+    public double getTotalIncomeByDateRange(LocalDate fromDate, LocalDate toDate) {
+        try {
+            return billMasterRepo.getTotalIncomeByDateRange(fromDate, toDate);
+        } catch (SQLException | ClassNotFoundException e) {
+            e.printStackTrace();
+            return 0.0;
+        }
+    }
+
+    // Get income by payment method
+    public double getIncomeByPaymentMethod(String paymentMethod, LocalDate fromDate, LocalDate toDate) {
+        try {
+            return billMasterRepo.getIncomeByPaymentMethod(paymentMethod, fromDate, toDate);
+        } catch (SQLException | ClassNotFoundException e) {
+            e.printStackTrace();
+            return 0.0;
+        }
+    }
+
+    // Get all payment methods with amounts
+    public java.util.Map<String, Double> getPaymentMethodBreakdown(LocalDate fromDate, LocalDate toDate) {
+        try {
+            return billMasterRepo.getPaymentMethodBreakdown(fromDate, toDate);
+        } catch (SQLException | ClassNotFoundException e) {
+            e.printStackTrace();
+            return new java.util.HashMap<>();
         }
     }
 }

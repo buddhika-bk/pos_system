@@ -16,7 +16,6 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import lk.webpoint.dto.GrnDTO;
@@ -29,8 +28,6 @@ import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
 
-
-
 public class GrnListController implements Initializable {
 
     public TextField itemname;
@@ -38,6 +35,10 @@ public class GrnListController implements Initializable {
     public TextField itemnamesinhala;
     public Label userrole;
     public Label username;
+    public Button notifibtn;
+    public Button refreshBtn;
+    public CheckBox alertbox;  // Alert box checkbox
+
     @FXML private Button addgrnbtn;
     @FXML private TableView<GrnDTO> grntable;
     @FXML private TableColumn<GrnDTO, Integer> grnidlist;
@@ -60,28 +61,35 @@ public class GrnListController implements Initializable {
     private String currentUserRole;
     private String currentUsername;
 
+    // Flag to track if low stock alerts should be shown
+    private boolean showLowStockAlerts = false;
+
+    // Timeline for periodic low stock checks
+    private Timeline lowStockCheckTimeline;
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         try {
-
             // Get current user role and username from UserSession
             currentUserRole = UserSession.getCurrentUserRole();
             currentUsername = UserSession.getCurrentUsername();
 
-            System.out.println("ItemListController - Current user: " + currentUsername + ", Role: " + currentUserRole);
-
+            System.out.println("GrnListController - Current user: " + currentUsername + ", Role: " + currentUserRole);
 
             configureTable();
             loadGrnData();
             setupActionButtons();
             setupKeyboardNavigation();
-            scheduleLowStockCheck();
             setupSearchFunctionality();
             setupSinhalaTransliteration();
             setupRoleBasedAccess();
+            setupAlertBoxListener();
 
             // Set username and role labels
             updateUserLabels();
+
+            // Initialize low stock check timeline (but don't start it)
+            initializeLowStockCheck();
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -93,8 +101,6 @@ public class GrnListController implements Initializable {
         boolean isCashier = "Cashier".equals(currentUserRole);
         System.out.println("Is Cashier user: " + isCashier);
 
-
-
         // Hide action columns for Cashier users
         if (updateaction != null) {
             updateaction.setVisible(!isCashier);
@@ -102,8 +108,6 @@ public class GrnListController implements Initializable {
         if (deleteaction != null) {
             deleteaction.setVisible(!isCashier);
         }
-
-
     }
 
     private void updateUserLabels() {
@@ -216,6 +220,57 @@ public class GrnListController implements Initializable {
         }
     }
 
+    // Setup alert box listener
+    private void setupAlertBoxListener() {
+        alertbox.selectedProperty().addListener((observable, oldValue, newValue) -> {
+            showLowStockAlerts = newValue;
+
+            if (newValue) {
+                // Start checking for low stock when checkbox is selected
+                startLowStockCheck();
+                // Check immediately
+                checkForLowStock(allGrns);
+            } else {
+                // Stop checking when checkbox is deselected
+                stopLowStockCheck();
+            }
+        });
+    }
+
+    // Initialize low stock check timeline
+    private void initializeLowStockCheck() {
+        lowStockCheckTimeline = new Timeline(
+                new KeyFrame(Duration.minutes(30), event -> {
+                    if (showLowStockAlerts) {
+                        try {
+                            List<GrnDTO> list = grnService.getAllGrns();
+                            checkForLowStock(list);
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    }
+                })
+        );
+        lowStockCheckTimeline.setCycleCount(Animation.INDEFINITE);
+        // Don't start automatically - will be started when checkbox is selected
+    }
+
+    // Start low stock check
+    private void startLowStockCheck() {
+        if (lowStockCheckTimeline != null && lowStockCheckTimeline.getStatus() != Animation.Status.RUNNING) {
+            lowStockCheckTimeline.play();
+            System.out.println("Low stock check started");
+        }
+    }
+
+    // Stop low stock check
+    private void stopLowStockCheck() {
+        if (lowStockCheckTimeline != null) {
+            lowStockCheckTimeline.stop();
+            System.out.println("Low stock check stopped");
+        }
+    }
+
     // Add this method to set up Sinhala transliteration
     private void setupSinhalaTransliteration() {
         itemnamesinhala.textProperty().addListener((observable, oldValue, newValue) -> {
@@ -251,21 +306,6 @@ public class GrnListController implements Initializable {
             e.printStackTrace();
             showAlert("Error", "Failed to filter GRNs: " + e.getMessage());
         }
-    }
-
-    private void scheduleLowStockCheck() {
-        Timeline timeline = new Timeline(
-                new KeyFrame(Duration.minutes(30), event -> {
-                    try {
-                        List<GrnDTO> list = grnService.getAllGrns();
-                        checkForLowStock(list);
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
-                })
-        );
-        timeline.setCycleCount(Animation.INDEFINITE);
-        timeline.play();
     }
 
     private void configureTable() {
@@ -351,8 +391,10 @@ public class GrnListController implements Initializable {
             grntable.setItems(allGrns);
             grntable.refresh(); // Force table refresh
 
-            // Check for low stock and show alerts
-            checkForLowStock(list);
+            // Check for low stock only if alert box is selected
+            if (showLowStockAlerts) {
+                checkForLowStock(list);
+            }
         } catch (Exception e) {
             showAlert("Error", "Failed to load GRN data: " + e.getMessage());
             e.printStackTrace();
@@ -443,6 +485,11 @@ public class GrnListController implements Initializable {
     }
 
     private void checkForLowStock(List<GrnDTO> grnList) {
+        // Only show alerts if the checkbox is selected
+        if (!showLowStockAlerts) {
+            return;
+        }
+
         Platform.runLater(() -> {
             for (GrnDTO grn : grnList) {
                 if (grn.getQuantity() < 10) {
@@ -532,5 +579,20 @@ public class GrnListController implements Initializable {
 
         // Setup role-based access after setting user data
         setupRoleBasedAccess();
+    }
+
+    private void loadNewWindow(String fxmlPath, String title) throws IOException {
+        Parent root = FXMLLoader.load(getClass().getResource(fxmlPath));
+        Stage stage = new Stage();
+        stage.setTitle(title);
+        stage.setScene(new Scene(root));
+        stage.show();
+    }
+
+    public void notifxicationaction(ActionEvent actionEvent) throws IOException {
+        if (notifibtn.isDisabled()) {
+            return;
+        }
+        loadNewWindow("/view/ExpireItem.fxml", "Expire Item List");
     }
 }

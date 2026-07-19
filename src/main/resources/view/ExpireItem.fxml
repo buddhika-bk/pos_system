@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.effect.InnerShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.LinearGradient?>
+<?import javafx.scene.paint.Stop?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1100.0" style="-fx-background-color: linear-gradient(to bottom right, #f5f7fa 0%, #e4edf5 100%);" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.webpoint.controller.ExpireItemController">
+    <children>
+        <!-- Modern Header with Gradient -->
+        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="linear-gradient(to right, #3498db 0%, #2c3e50 100%)" height="100.0" layoutX="0.0" stroke="TRANSPARENT" strokeType="INSIDE" width="1100.0">
+            <effect>
+                <DropShadow color="rgba(0,0,0,0.2)" offsetX="0.0" offsetY="3.0" radius="6.0" />
+            </effect>
+        </Rectangle>
+
+        <!-- Header Text -->
+        <Text fill="WHITE" layoutX="310.0" layoutY="62.0" strokeType="OUTSIDE" strokeWidth="0.0" text="EXPIRED ITEMS MANAGEMENT" textAlignment="CENTER" wrappingWidth="479.20001220703125">
+            <font>
+                <Font name="System Bold" size="30.0" />
+            </font>
+            <effect>
+                <InnerShadow color="rgba(0,0,0,0.3)" offsetX="1.0" offsetY="1.0" radius="2.0" />
+            </effect>
+        </Text>
+
+        <!-- Background Decorative Panel -->
+        <Rectangle arcHeight="15.0" arcWidth="15.0" fill="#f8fafc" height="545.0" layoutX="20.0" layoutY="120.0" stroke="#e2e8f0" strokeType="INSIDE" strokeWidth="1.0" width="1060.0">
+            <effect>
+                <DropShadow color="rgba(0,0,0,0.1)" offsetX="0.0" offsetY="5.0" radius="10.0" />
+            </effect>
+        </Rectangle>
+
+        <!-- Statistics Panel -->
+        <Pane layoutX="20.0" layoutY="105.0" prefHeight="93.0" prefWidth="1060.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #e0e0e0; -fx-border-width: 1;">
+            <effect>
+                <DropShadow color="rgba(0,0,0,0.1)" offsetX="0.0" offsetY="3.0" radius="8.0" />
+            </effect>
+
+            <Text layoutX="20.0" layoutY="41.0" strokeType="OUTSIDE" strokeWidth="0.0" text="STATISTICS OVERVIEW" wrappingWidth="200.0">
+                <font>
+                    <Font name="System Bold" size="16.0" />
+                </font>
+                <fill>
+                    <LinearGradient cycleMethod="REFLECT" endX="1.0" endY="1.0" startX="0.0" startY="0.0">
+                        <stops>
+                            <Stop color="#3498db" />
+                            <Stop color="#2c3e50" offset="1.0" />
+                        </stops>
+                    </LinearGradient>
+                </fill>
+            </Text>
+
+            <HBox layoutX="250.0" layoutY="15.0" prefHeight="75.0" prefWidth="774.0" spacing="40">
+                <!-- Total Items Stat Card -->
+                <VBox prefHeight="62.0" prefWidth="120.0" spacing="5.0" style="-fx-background-color: #e8f4fc; -fx-background-radius: 8; -fx-padding: 10; -fx-min-width: 120;">
+                    <Label style="-fx-font-size: 12; -fx-text-fill: #3498db; -fx-font-weight: bold;" text="TOTAL ITEMS" />
+                    <Label fx:id="totalItemsLabel" style="-fx-font-size: 22; -fx-text-fill: #2c3e50; -fx-font-weight: bold;" text="0" />
+               <HBox.margin>
+                  <Insets top="-10.0" />
+               </HBox.margin>
+                </VBox>
+
+                <!-- Total Cost Stat Card -->
+                <VBox prefHeight="59.0" prefWidth="140.0" spacing="5" style="-fx-background-color: #f0f8ff; -fx-background-radius: 8; -fx-padding: 10; -fx-min-width: 140;">
+                    <Label style="-fx-font-size: 12; -fx-text-fill: #2ecc71; -fx-font-weight: bold;" text="TOTAL COST" />
+                    <Label fx:id="totalCostLabel" style="-fx-font-size: 18; -fx-text-fill: #27ae60; -fx-font-weight: bold;" text="Rs. 0.00" />
+                </VBox>
+
+                <!-- Near Expire Stat Card -->
+                <VBox prefHeight="57.0" prefWidth="120.0" spacing="5" style="-fx-background-color: #fff8e1; -fx-background-radius: 8; -fx-padding: 10; -fx-min-width: 120;">
+                    <Label style="-fx-font-size: 12; -fx-text-fill: #f39c12; -fx-font-weight: bold;" text="NEAR EXPIRE" />
+                    <Label fx:id="nearExpireLabel" style="-fx-font-size: 22; -fx-text-fill: #e67e22; -fx-font-weight: bold;" text="0" />
+                </VBox>
+
+                <!-- Already Expired Stat Card -->
+                <VBox prefHeight="58.0" prefWidth="140.0" spacing="5" style="-fx-background-color: #ffebee; -fx-background-radius: 8; -fx-padding: 10; -fx-min-width: 140;">
+                    <Label style="-fx-font-size: 12; -fx-text-fill: #e74c3c; -fx-font-weight: bold;" text="ALREADY EXPIRED" />
+                    <Label fx:id="alreadyExpiredLabel" style="-fx-font-size: 22; -fx-text-fill: #c0392b; -fx-font-weight: bold;" text="0" />
+                </VBox>
+
+                <!-- Spacer Pane -->
+                <Pane HBox.hgrow="ALWAYS" />
+
+                <!-- Refresh Button -->
+                <Button fx:id="refreshBtn" prefHeight="40.0" prefWidth="150.0" style="-fx-background-color: linear-gradient(to bottom, #3498db 0%, #2980b9 100%); -fx-background-radius: 8; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(52,152,219,0.4), 6, 0, 0, 2); -fx-font-weight: bold; -fx-min-height: 40; -fx-min-width: 100;" text="⟳ REFRESH" textFill="WHITE">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+               <HBox.margin>
+                  <Insets left="-30.0" top="10.0" />
+               </HBox.margin>
+                </Button>
+            </HBox>
+        </Pane>
+
+        <!-- Table Container -->
+        <Pane layoutX="20.0" layoutY="205.0" prefHeight="430.0" prefWidth="1060.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #e0e0e0; -fx-border-width: 1;">
+            <effect>
+                <DropShadow color="rgba(0,0,0,0.1)" offsetX="0.0" offsetY="3.0" radius="8.0" />
+            </effect>
+
+            <Text layoutX="20.0" layoutY="25.0" strokeType="OUTSIDE" strokeWidth="0.0" text="EXPIRATION ITEMS LIST" wrappingWidth="250.0">
+                <font>
+                    <Font name="System Bold" size="18.0" />
+                </font>
+                <fill>
+                    <LinearGradient cycleMethod="REFLECT" endX="1.0" endY="1.0" startX="0.0" startY="0.0">
+                        <stops>
+                            <Stop color="#e74c3c" />
+                            <Stop color="#c0392b" offset="1.0" />
+                        </stops>
+                    </LinearGradient>
+                </fill>
+            </Text>
+
+            <!-- TableView -->
+            <TableView fx:id="itemTable" layoutX="20.0" layoutY="45.0" prefHeight="365.0" prefWidth="1020.0" style="-fx-background-radius: 5; -fx-border-radius: 5;">
+                <columns>
+                    <TableColumn fx:id="itemcodelist" prefWidth="100" text="ITEM CODE">
+                        <style>
+                            <Font name="System Bold" size="12" />
+                        </style>
+                    </TableColumn>
+                    <TableColumn fx:id="namelist" prefWidth="200" text="ITEM NAME">
+                        <style>
+                            <Font name="System Bold" size="12" />
+                        </style>
+                    </TableColumn>
+                    <TableColumn fx:id="quantitylist" prefWidth="80" text="QUANTITY">
+                        <style>
+                            <Font name="System Bold" size="12" />
+                        </style>
+                    </TableColumn>
+                    <TableColumn fx:id="costlist" prefWidth="100" text="BUYING COST">
+                        <style>
+                            <Font name="System Bold" size="12" />
+                        </style>
+                    </TableColumn>
+                    <TableColumn fx:id="supplierlist" prefWidth="150" text="SUPPLIER">
+                        <style>
+                            <Font name="System Bold" size="12" />
+                        </style>
+                    </TableColumn>
+                    <TableColumn fx:id="totalcostlist" prefWidth="120" text="TOTAL COST">
+                        <style>
+                            <Font name="System Bold" size="12" />
+                        </style>
+                    </TableColumn>
+                    <TableColumn fx:id="expirelist" prefWidth="120" text="EXPIRE DATE">
+                        <style>
+                            <Font name="System Bold" size="12" />
+                        </style>
+                    </TableColumn>
+                    <TableColumn fx:id="statuslist" prefWidth="120" text="STATUS">
+                        <style>
+                            <Font name="System Bold" size="12" />
+                        </style>
+                    </TableColumn>
+                </columns>
+                <effect>
+                    <InnerShadow color="rgba(0,0,0,0.05)" offsetX="1.0" offsetY="1.0" radius="2.0" />
+                </effect>
+            </TableView>
+        </Pane>
+
+        <!-- Footer with User Role -->
+        <Pane layoutX="20.0" layoutY="650.0" prefHeight="40.0" prefWidth="1060.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #e0e0e0; -fx-border-width: 1;">
+            <effect>
+                <DropShadow color="rgba(0,0,0,0.1)" offsetX="0.0" offsetY="2.0" radius="4.0" />
+            </effect>
+
+            <HBox alignment="CENTER_RIGHT" layoutX="698.0" layoutY="10.0" prefHeight="20.0" prefWidth="348.0" spacing="10">
+                <Text fill="#7f8c8d" style="-fx-font-size: 12;" text="Logged in as:">
+                    <font>
+                        <Font size="12.0" />
+                    </font>
+                </Text>
+                <Label fx:id="userrole" style="-fx-font-weight: bold; -fx-font-size: 14; -fx-text-fill: #3498db;" text="User Role" />
+                <Pane style="-fx-background-color: #3498db; -fx-min-width: 2; -fx-min-height: 20;" />
+                <Text fill="#95a5a6" style="-fx-font-size: 12;" text="Expiry Management System">
+                    <font>
+                        <Font size="12.0" />
+                    </font>
+                </Text>
+            </HBox>
+        </Pane>
+
+        <!-- Decorative Bottom Accent -->
+        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="linear-gradient(to right, transparent 0%, #3498db20 50%, transparent 100%)" height="3.0" layoutX="20.0" layoutY="645.0" stroke="TRANSPARENT" strokeType="INSIDE" width="1060.0" />
+    </children>
+</AnchorPane>

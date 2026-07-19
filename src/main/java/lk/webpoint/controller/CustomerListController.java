@@ -33,6 +33,7 @@ public class CustomerListController implements Initializable {
     private final CustomerService customerService = new CustomerService();
     public Button searchbtn;
     public TextField searchtext;
+    public Button creditbtn;
 
     public void addcustomer(ActionEvent actionEvent) throws IOException {
         Parent customeraddRoot = FXMLLoader.load(getClass().getResource("/view/CustomerAdd.fxml"));
@@ -164,5 +165,34 @@ public class CustomerListController implements Initializable {
                 customerService.searchCustomersByNic(keyword)
         );
         customerTable.setItems(filteredList);
+    }
+
+    private void loadNewWindow(String fxmlPath, String title) throws IOException {
+        try {
+            URL fxmlUrl = getClass().getResource(fxmlPath);
+            if (fxmlUrl == null) {
+                throw new IOException("FXML file not found: " + fxmlPath);
+            }
+
+            Parent root = FXMLLoader.load(fxmlUrl);
+            Stage stage = new Stage();
+            stage.setTitle(title);
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error Loading Window");
+            alert.setHeaderText("Failed to open " + title);
+            alert.setContentText("File not found: " + fxmlPath + "\n\nError: " + e.getMessage());
+            alert.showAndWait();
+        }
+    }
+
+    public void creditaction(ActionEvent actionEvent) throws IOException {
+        if (creditbtn.isDisabled()) {
+            return;
+        }
+        loadNewWindow("/view/CustomerCreditList.fxml", "Customer Credit List");
     }
 }

@@ -10,7 +10,7 @@ import java.net.http.HttpResponse;
 import java.util.List;
 
 public class ApiClient {
-    private static final String BASE_URL = "http://173.214.164.88:3000/api/v1/shop";
+    private static final String BASE_URL = "https://webpoint.lk/api/v1/shop";
     private static final HttpClient httpClient = HttpClient.newHttpClient();
     private static final ObjectMapper objectMapper = new ObjectMapper();
 

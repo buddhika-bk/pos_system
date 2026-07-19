@@ -42,5 +42,10 @@
          <font>
             <Font name="System Bold" size="11.0" />
          </font></Button>
+      <Button fx:id="creditbtn" layoutX="41.0" layoutY="35.0" mnemonicParsing="false" onAction="#creditaction" prefHeight="42.0" prefWidth="146.0" style="-fx-background-color: ORANGE;" text="CREDIT " textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Button>
     </children>
 </AnchorPane>
